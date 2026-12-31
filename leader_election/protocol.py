@@ -1,12 +1,13 @@
-# Dinh nghia thong diep ELECTION, COORDINATOR va HEARTBEAT theo JSON.
+# Dinh nghia thong diep ELECTION, OK, COORDINATOR va HEARTBEAT theo JSON.
 # Kiem tra frame, tich luy ID, chon leader lon nhat va xac dinh successor.
-# node.py dung logic bau cu; transport.py dung encode va decode khi truyen TCP.
+# node.py (Ring) va bully.py dung logic bau cu; transport.py dung encode va decode khi truyen TCP.
 # tests/test_protocol.py kiem tra cac quy tac giao thuc nay.
 
 import json
 from dataclasses import dataclass, replace
 
 MAX_FRAME = 8192
+MESSAGE_TYPES = ("ELECTION", "OK", "COORDINATOR", "HEARTBEAT")
 RoundId = tuple[int, int]
 
 
@@ -26,11 +27,9 @@ class Message:
     def as_dict(self) -> dict:
         result = {"type": self.type, "sender_id": self.sender_id}
         if self.type != "HEARTBEAT":
-            result.update(
-                origin_id=self.origin_id,
-                election_id=self.election_id,
-                participants=self.participants,
-            )
+            result.update(origin_id=self.origin_id, election_id=self.election_id)
+            if self.type != "OK":
+                result["participants"] = self.participants
         if self.leader_id is not None:
             result["leader_id"] = self.leader_id
         return result
@@ -57,7 +56,7 @@ def decode(data: bytes, members: tuple[int, ...]) -> Message:
 
     kind = value.get("type")
     sender = value.get("sender_id")
-    if kind not in ("ELECTION", "COORDINATOR", "HEARTBEAT") or not valid_id(sender):
+    if kind not in MESSAGE_TYPES or not valid_id(sender):
         raise ProtocolError("Invalid message type or sender")
     leader = value.get("leader_id")
     if kind == "HEARTBEAT":
@@ -78,6 +77,10 @@ def decode(data: bytes, members: tuple[int, ...]) -> Message:
         or round_id[1] < 1
     ):
         raise ProtocolError("Invalid election ID")
+    if kind == "OK":
+        if sender <= origin or leader is not None or participants is not None:
+            raise ProtocolError("OK must come from a higher ID than the initiator")
+        return Message(kind, sender, origin, tuple(round_id))
     if (
         not isinstance(participants, list)
         or not participants

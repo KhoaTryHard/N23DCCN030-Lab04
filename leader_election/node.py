@@ -1,7 +1,7 @@
-# Mo phong mot node bang mot thread, quan ly leader va cac vong bau cu.
+# Mo phong mot node bang mot thread, quan ly leader va cac vong bau cu theo Ring.
 # Dung protocol.py de xu ly thong diep va transport.py de giao tiep TCP.
 # Dung trace.py de ghi lai su kien trong qua trinh hoat dong.
-# Duoc runner.py khoi tao, theo doi va dung trong kich ban mo phong.
+# bully.py ke thua lop Node; runner.py khoi tao, theo doi va dung node trong mo phong.
 
 import threading
 import time
@@ -18,6 +18,7 @@ class Config:
     failure_timeout: float = 2.0
     socket_timeout: float = 0.4
     election_timeout: float = 5.0
+    ok_timeout: float = 1.0
 
     def __post_init__(self):
         if any(
@@ -27,14 +28,19 @@ class Config:
                 self.failure_timeout,
                 self.socket_timeout,
                 self.election_timeout,
+                self.ok_timeout,
             )
         ):
             raise ValueError("All timing values must be positive")
         if self.failure_timeout <= self.heartbeat_interval:
             raise ValueError("Failure timeout must exceed heartbeat interval")
+        if self.ok_timeout <= self.socket_timeout:
+            raise ValueError("OK timeout must exceed socket timeout")
 
 
 class Node(threading.Thread):
+    settle_seconds = 0.0
+
     def __init__(self, node_id, addresses, start_event, trace, config=Config()):
         super().__init__(name=f"P{node_id}", daemon=False)
         self.node_id = node_id

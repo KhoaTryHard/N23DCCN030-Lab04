@@ -1,5 +1,5 @@
 # Tao dia chi nam node va dieu phoi kich ban P5 dung, P1-P4 bau lai P4.
-# Khoi tao Node va Config tu node.py, doc snapshot de danh gia ket qua.
+# Khoi tao BullyNode (bully.py) hoac Node Ring (node.py), doc snapshot de danh gia ket qua.
 # Dung election_counts tu trace.py de dem thong diep thuc te nhan duoc.
 # __main__.py va tools/stress_demo.py goi run_demo de chay kich ban.
 
@@ -9,10 +9,12 @@ from contextlib import ExitStack
 import time
 from dataclasses import dataclass
 
+from .bully import BullyNode
 from .node import Config, Node
 from .trace import election_counts
 
 NODE_COUNT = 5
+ALGORITHMS = {"bully": BullyNode, "ring": Node}
 MIN_BASE_PORT = 1024
 MAX_BASE_PORT = 65535 - NODE_COUNT + 1
 
@@ -62,6 +64,7 @@ class Cluster:
 
     def __init__(self, addresses, trace, config=Config(), node_class=Node):
         self.trace = trace
+        self.settle_seconds = node_class.settle_seconds
         self.start_event = threading.Event()
         self.nodes = {
             node_id: node_class(node_id, addresses, self.start_event, trace, config)
@@ -90,15 +93,20 @@ class Cluster:
             for node_id in (self.nodes if ids is None else ids)
         }
 
-    def wait_for(self, predicate, timeout, description):
+    def wait_for(self, predicate, timeout, description, hold=0.0):
         deadline = time.monotonic() + timeout
+        since = None
         while time.monotonic() < deadline:
             snapshots = self.snapshots()
             errors = [state["error"] for state in snapshots.values() if state["error"]]
             if errors:
                 raise RuntimeError("; ".join(errors))
             if predicate(snapshots):
-                return snapshots
+                since = since or time.monotonic()
+                if time.monotonic() - since >= hold:
+                    return snapshots
+            else:
+                since = None
             time.sleep(0.02)
         raise TimeoutError(description)
 
@@ -116,12 +124,13 @@ class Cluster:
                 and (initial, 1) in states[initial]["completed"]
             ),
             timeout,
-            "Initial COORDINATOR circuit did not finish",
+            "Initial election did not finish",
+            hold=self.settle_seconds,
         )
         self.trace.emit(
             None,
             "BOOTSTRAP_COMPLETE",
-            f"All nodes agree on P{highest}; initial circuits drained",
+            f"All nodes agree on P{highest}; initial election finished",
         )
         return result
 
@@ -149,9 +158,14 @@ class Cluster:
 
 
 def run_demo(
-    addresses, trace, config=Config(), stability_window=2.0, failover_timeout=15.0
+    addresses,
+    trace,
+    config=Config(),
+    stability_window=2.0,
+    failover_timeout=15.0,
+    node_class=Node,
 ):
-    cluster = Cluster(addresses, trace, config)
+    cluster = Cluster(addresses, trace, config, node_class)
     started = None
     try:
         cluster.start()

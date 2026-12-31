@@ -6,13 +6,16 @@
 import argparse
 import sys
 
-from .runner import select_addresses, run_demo
+from .runner import ALGORITHMS, run_demo, select_addresses
 from .trace import Trace
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Five-thread TCP Ring election: P5 crash -> P4"
+        description="Five-thread TCP leader election: P5 crash -> P4"
+    )
+    parser.add_argument(
+        "--algorithm", choices=tuple(ALGORITHMS), default="bully", help="Default: bully"
     )
     parser.add_argument("--base-port", type=int, default=None)
     parser.add_argument("--log-dir", default="logs")
@@ -26,7 +29,7 @@ def main(argv=None):
         parser.error(str(exc))
     trace = Trace(args.log_dir, console=not args.quiet)
     try:
-        result = run_demo(addresses, trace)
+        result = run_demo(addresses, trace, node_class=ALGORITHMS[args.algorithm])
         return 0 if result.passed else 1
     except KeyboardInterrupt:
         trace.emit(

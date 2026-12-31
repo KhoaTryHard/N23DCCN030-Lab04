@@ -1,7 +1,7 @@
 # Kiem thu TCP va deadline trong leader_election/transport.py.
 # Dung Message tu protocol.py de tao frame va socket that de gui du lieu.
 # Kiem tra frame chia nho, frame sai, qua dai va ghi du lieu tung phan.
-# Duoc unittest discover hoac tools/verify.py nap de chay kiem thu.
+# Duoc unittest discover nap de chay kiem thu.
 
 import socket
 import time

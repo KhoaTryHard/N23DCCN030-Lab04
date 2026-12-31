@@ -1,6 +1,6 @@
 # Kiem thu logic thong diep va thu tu vong trong leader_election/protocol.py.
 # Xac nhan tich luy ID, chon max, vong doc lap va tu choi frame sai.
-# Duoc unittest discover hoac tools/verify.py nap de chay kiem thu.
+# Duoc unittest discover nap de chay kiem thu.
 
 import json
 import unittest

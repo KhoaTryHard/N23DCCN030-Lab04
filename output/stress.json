@@ -1,266 +1,1036 @@
 {
-  "runs": 20,
-  "passed": 20,
-  "results": [
-    {
-      "run": 1,
-      "passed": true,
-      "failover_seconds": 2.8589999999999236,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
-      },
-      "completed_rounds": 4,
-      "reason": ""
+  "bully": {
+    "runs": 20,
+    "clusters_run_together": 4,
+    "passed": 20,
+    "failover_seconds": {
+      "min": 2.625,
+      "mean": 2.679,
+      "max": 2.735
     },
-    {
-      "run": 2,
-      "passed": true,
-      "failover_seconds": 2.8589999999999236,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
-      },
-      "completed_rounds": 4,
-      "reason": ""
+    "received_messages": {
+      "min": 15,
+      "mean": 15,
+      "max": 15
     },
-    {
-      "run": 3,
-      "passed": true,
-      "failover_seconds": 2.8899999999998727,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+    "results": [
+      {
+        "run": 1,
+        "passed": true,
+        "failover_seconds": 2.672,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
+      {
+        "run": 2,
+        "passed": true,
+        "failover_seconds": 2.703,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 3,
+        "passed": true,
+        "failover_seconds": 2.687,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 4,
+        "passed": true,
+        "failover_seconds": 2.703,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 5,
+        "passed": true,
+        "failover_seconds": 2.687,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 6,
+        "passed": true,
+        "failover_seconds": 2.656,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 7,
+        "passed": true,
+        "failover_seconds": 2.656,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 8,
+        "passed": true,
+        "failover_seconds": 2.688,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 9,
+        "passed": true,
+        "failover_seconds": 2.64,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 10,
+        "passed": true,
+        "failover_seconds": 2.625,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 11,
+        "passed": true,
+        "failover_seconds": 2.719,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 12,
+        "passed": true,
+        "failover_seconds": 2.687,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 13,
+        "passed": true,
+        "failover_seconds": 2.672,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 14,
+        "passed": true,
+        "failover_seconds": 2.672,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 15,
+        "passed": true,
+        "failover_seconds": 2.688,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 16,
+        "passed": true,
+        "failover_seconds": 2.672,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 17,
+        "passed": true,
+        "failover_seconds": 2.687,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 18,
+        "passed": true,
+        "failover_seconds": 2.735,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 19,
+        "passed": true,
+        "failover_seconds": 2.656,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      },
+      {
+        "run": 20,
+        "passed": true,
+        "failover_seconds": 2.672,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 6,
+          "OK": 6,
+          "COORDINATOR": 3
+        },
+        "received_total": 15,
+        "reason": ""
+      }
+    ]
+  },
+  "ring": {
+    "runs": 20,
+    "clusters_run_together": 4,
+    "passed": 20,
+    "failover_seconds": {
+      "min": 2.813,
+      "mean": 2.844,
+      "max": 2.86
     },
-    {
-      "run": 4,
-      "passed": true,
-      "failover_seconds": 2.8279999999999745,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
-      },
-      "completed_rounds": 4,
-      "reason": ""
+    "received_messages": {
+      "min": 32,
+      "mean": 32,
+      "max": 32
     },
-    {
-      "run": 5,
-      "passed": true,
-      "failover_seconds": 2.875,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+    "results": [
+      {
+        "run": 1,
+        "passed": true,
+        "failover_seconds": 2.813,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 6,
-      "passed": true,
-      "failover_seconds": 2.842999999999847,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 2,
+        "passed": true,
+        "failover_seconds": 2.843,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 7,
-      "passed": true,
-      "failover_seconds": 2.8899999999998727,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 3,
+        "passed": true,
+        "failover_seconds": 2.843,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 8,
-      "passed": true,
-      "failover_seconds": 2.875,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 4,
+        "passed": true,
+        "failover_seconds": 2.829,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 9,
-      "passed": true,
-      "failover_seconds": 2.8600000000001273,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 5,
+        "passed": true,
+        "failover_seconds": 2.86,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 10,
-      "passed": true,
-      "failover_seconds": 2.8589999999999236,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 6,
+        "passed": true,
+        "failover_seconds": 2.859,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 11,
-      "passed": true,
-      "failover_seconds": 2.842999999999847,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 7,
+        "passed": true,
+        "failover_seconds": 2.859,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 12,
-      "passed": true,
-      "failover_seconds": 2.844000000000051,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 8,
+        "passed": true,
+        "failover_seconds": 2.859,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 13,
-      "passed": true,
-      "failover_seconds": 2.844000000000051,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 9,
+        "passed": true,
+        "failover_seconds": 2.828,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 14,
-      "passed": true,
-      "failover_seconds": 2.844000000000051,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 10,
+        "passed": true,
+        "failover_seconds": 2.859,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 15,
-      "passed": true,
-      "failover_seconds": 2.875,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 11,
+        "passed": true,
+        "failover_seconds": 2.859,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 16,
-      "passed": true,
-      "failover_seconds": 2.8589999999999236,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 12,
+        "passed": true,
+        "failover_seconds": 2.828,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 17,
-      "passed": true,
-      "failover_seconds": 2.8589999999999236,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 13,
+        "passed": true,
+        "failover_seconds": 2.86,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 18,
-      "passed": true,
-      "failover_seconds": 2.844000000000051,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 14,
+        "passed": true,
+        "failover_seconds": 2.859,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 19,
-      "passed": true,
-      "failover_seconds": 2.844000000000051,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 15,
+        "passed": true,
+        "failover_seconds": 2.844,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    },
-    {
-      "run": 20,
-      "passed": true,
-      "failover_seconds": 2.8589999999999236,
-      "leaders": {
-        "1": 4,
-        "2": 4,
-        "3": 4,
-        "4": 4
+      {
+        "run": 16,
+        "passed": true,
+        "failover_seconds": 2.828,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
       },
-      "completed_rounds": 4,
-      "reason": ""
-    }
-  ]
+      {
+        "run": 17,
+        "passed": true,
+        "failover_seconds": 2.828,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
+      },
+      {
+        "run": 18,
+        "passed": true,
+        "failover_seconds": 2.828,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
+      },
+      {
+        "run": 19,
+        "passed": true,
+        "failover_seconds": 2.859,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
+      },
+      {
+        "run": 20,
+        "passed": true,
+        "failover_seconds": 2.829,
+        "leaders": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4
+        },
+        "initiators": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rounds": 4,
+        "received": {
+          "ELECTION": 16,
+          "OK": 0,
+          "COORDINATOR": 16
+        },
+        "received_total": 32,
+        "reason": ""
+      }
+    ]
+  }
 }

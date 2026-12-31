@@ -1,7 +1,8 @@
 # Ghi su kien nguyen dong an toan khi nhieu thread cung hoat dong.
 # Xuat console, trace.log va trace.jsonl; dem frame bau cu da nhan.
+# Console bo qua heartbeat de de theo doi vong bau; hai tep log van giu day du.
 # node.py va runner.py ghi su kien qua doi tuong Trace duoc truyen vao.
-# tools/build_report.py doc log va summary de tao bao cao hai trang.
+# tools/stress_demo.py dung election_counts de so sanh so thong diep cua Bully va Ring.
 
 import json
 import threading
@@ -44,7 +45,11 @@ class Trace:
                 line += f" | round=P{origin}:{counter}"
             if "participants" in fields:
                 line += f" ids={list(fields['participants'])}"
-            if self.console:
+            heartbeat = (
+                event.startswith("HEARTBEAT")
+                or fields.get("message_type") == "HEARTBEAT"
+            )
+            if self.console and not heartbeat:
                 print(line, flush=True)
             if self.text_file:
                 self.text_file.write(line + "\n")
@@ -70,6 +75,7 @@ def election_counts(records: list[dict]) -> dict[str, int]:
     for record in records:
         if record["event"] == "RECV" and record.get("message_type") in (
             "ELECTION",
+            "OK",
             "COORDINATOR",
         ):
             origin, counter = record["election_id"]

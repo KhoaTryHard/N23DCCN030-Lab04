@@ -1,7 +1,7 @@
 # Kiem thu phoi hop Node, Cluster va Trace trong package leader_election.
 # Chay socket that de xac nhan P5 dung, timeout tu dong va bau lai P4.
 # Kiem tra nhieu initiator, watchdog, cong ban va don thread khi ngat.
-# Duoc unittest discover hoac tools/verify.py nap de chay kiem thu.
+# Duoc unittest discover nap de chay kiem thu.
 
 import socket
 import tempfile
